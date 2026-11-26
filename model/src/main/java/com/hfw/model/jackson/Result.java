@@ -7,6 +7,9 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.ser.std.SimpleBeanPropertyFilter;
 import tools.jackson.databind.ser.std.SimpleFilterProvider;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 返回结果实体
  * @author farkle
@@ -61,6 +64,12 @@ public class Result<T> {
 
     public static <T> Result<T> success(T t){
         return new Result<>(SUCCESS_CODE,"",t);
+    }
+    public static <T> Result<List<T>> success(List<T> list){
+        if(list==null){
+            list = new ArrayList<>();
+        }
+        return new Result<>(SUCCESS_CODE,"",list);
     }
     public static Result<String> string(String data){
         return new Result<>(SUCCESS_CODE,"",data);

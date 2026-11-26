@@ -80,6 +80,10 @@ const columns = [
     search: { el: "input", key: "nickname" }
   },
   {
+    prop: "orgName",
+    label: "部门"
+  },
+  {
     prop: "phone",
     label: "手机号码",
     search: { el: "input", key: "phone" }

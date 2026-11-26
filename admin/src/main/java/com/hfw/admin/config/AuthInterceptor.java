@@ -21,7 +21,9 @@ import java.util.Set;
 @Slf4j
 public class AuthInterceptor implements HandlerInterceptor {
     private static final String token = "token";
-    private static final Set<String> IGNORE_AUTH = Set.of("/logout", "/auth/menus", "/auth/buttons");
+    private static final Set<String> IGNORE_AUTH = Set.of("/logout",
+            "/auth/menus","/auth/buttons",
+            "/sysUser/changePassword","/sysUser/userInfo","/sysUser/editInfo");
 
     private final AuthService authService;
     private final SysAuthService sysAuthService;

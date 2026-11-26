@@ -37,13 +37,23 @@
       <el-form-item label="排序" prop="sort">
         <el-input-number v-model="row.sort" :min="1" clearable></el-input-number>
       </el-form-item>
-      <el-form-item label="菜单图标" prop="icon">
+      <el-form-item label="菜单图标" prop="icon" v-show="row.authType === 'Menu' || row.authType === 'Dir'">
         <SelectIcon v-model:iconValue="row.icon" />
       </el-form-item>
-      <el-form-item label="路由地址" prop="path">
+      <el-form-item
+        label="路由地址"
+        prop="path"
+        :rules="[{ required: row.authType === 'Menu' || row.authType === 'Dir', message: '必填', trigger: 'change' }]"
+        v-show="row.authType === 'Menu' || row.authType === 'Dir'"
+      >
         <el-input v-model="row.path" maxlength="255" show-word-limit clearable></el-input>
       </el-form-item>
-      <el-form-item label="组件路径" prop="component">
+      <el-form-item
+        label="组件路径"
+        prop="component"
+        :rules="[{ required: row.authType === 'Menu', message: '必填', trigger: 'change' }]"
+        v-show="row.authType === 'Menu'"
+      >
         <el-input v-model="row.component" maxlength="255" show-word-limit clearable></el-input>
       </el-form-item>
       <el-form-item label="是否显示" prop="showFlag">
@@ -101,8 +111,8 @@ onMounted(() => {
 });
 
 const rules = reactive({
-  name: [{ required: true, message: "请填写标题", trigger: "change" }],
-  webCode: [{ required: true, message: "请填写名称", trigger: "change" }],
+  name: [{ required: true, message: "请填写名称", trigger: "change" }],
+  title: [{ required: true, message: "请填写标题", trigger: "change" }],
   authType: [{ required: true, message: "请填写权限类型(目录,菜单,安全,权限)", trigger: "change" }],
   state: [{ required: true, message: "请填写状态", trigger: "change" }],
   creator: [{ required: true, message: "请填写创建账号", trigger: "change" }],
@@ -126,6 +136,7 @@ const treeProps = {
 // 接收父组件传过来的参数
 const acceptParams = (rowData, refreshTable, isView) => {
   tree("").then(res => {
+    res.data.push({ id: "0", title: "--" });
     tableData.value = res.data;
   });
 

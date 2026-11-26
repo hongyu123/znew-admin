@@ -1,5 +1,5 @@
 <template>
-  <el-drawer v-model="drawerProps.visible" :destroy-on-close="true" size="50%" :title="drawerProps.title">
+  <el-drawer v-model="drawerProps.visible" size="50%" :title="drawerProps.title">
     <el-form
       ref="ruleFormRef"
       label-width="100px"
@@ -30,7 +30,7 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="兴趣" prop="interest">
-        <!-- <DictSelect v-model="row.interest" dict-key="sys_interest" /> -->
+        <!-- <DictSelect v-model="row.interest" dict-key="sys_interest" multiple /> -->
         <DictCheckbox v-model="row.interest" dict-key="sys_interest" />
       </el-form-item>
       <el-form-item label="生日" prop="birth">

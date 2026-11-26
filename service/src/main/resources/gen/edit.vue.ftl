@@ -1,7 +1,6 @@
 <template>
   <el-drawer
     v-model="drawerProps.visible"
-    :destroy-on-close="true"
     size="30%"
     :title="drawerProps.title"
   >

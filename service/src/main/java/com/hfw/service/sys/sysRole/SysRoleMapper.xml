@@ -4,7 +4,10 @@
 <mapper namespace="com.hfw.service.sys.sysRole.SysRoleMapper">
 
     <select id="users" resultType="com.hfw.model.po.sys.SysUser">
-        select u.* from sys_user u join sys_user_role r on u.id=r.user_id
+        select u.*, o.name org_name
+        from sys_user u
+        join sys_user_role r on r.user_id=u.id
+        left join sys_organization o on o.id=u.org_id
         where r.role_id=#{roleId}
         <if test="page.params.account_like!=null and page.params.account_like!=''">
             and u.account like concat('%',#{page.params.account_like},'%')

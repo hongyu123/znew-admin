@@ -49,7 +49,7 @@ public class SysUpload {
 
     public enum COLUMN implements Column<SysUpload>{
         id,
-        md5,url,path,name,fileSuffix, uploadTime,fileSize
+        md5,filePath,url,path,name,fileSuffix, uploadUser,uploadTime,fileSize
     }
 
 }

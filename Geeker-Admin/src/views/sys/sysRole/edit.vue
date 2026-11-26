@@ -1,5 +1,5 @@
 <template>
-  <el-drawer v-model="drawerProps.visible" :destroy-on-close="true" size="30%" :title="drawerProps.title" @opened="onopened">
+  <el-drawer v-model="drawerProps.visible" :destroy-on-close="true" size="30%" :title="drawerProps.title">
     <el-form
       ref="ruleFormRef"
       label-width="100px"
@@ -25,7 +25,7 @@
         </el-radio-group>
       </el-form-item>
 
-      <el-form-item label="权限">
+      <el-form-item label="权限" prop="authList">
         <el-tree
           node-key="id"
           ref="authTree"
@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="js" name="SysRoleDrawer">
-import { ref, reactive } from "vue";
+import { ref, reactive, nextTick } from "vue";
 import { ElMessage } from "element-plus";
 import { tree } from "../sysAuth/api";
 import { add, edit } from "./api";
@@ -59,7 +59,8 @@ const rules = reactive({
   name: [{ required: true, message: "请填写角色名", trigger: "change" }],
   state: [{ required: true, message: "请填写状态", trigger: "change" }],
   creator: [{ required: true, message: "请填写创建账号", trigger: "change" }],
-  createTime: [{ required: true, message: "请填写创建时间", trigger: "change" }]
+  createTime: [{ required: true, message: "请填写创建时间", trigger: "change" }],
+  authList: [{ required: true, message: "请选择权限", trigger: "change" }]
 });
 
 // drawer框状态
@@ -70,7 +71,7 @@ const drawerProps = ref({
 });
 const row = ref({ authList: [] });
 
-const onopened = () => {
+const checkedAuth = () => {
   if (row.value.authList && row.value.authList.length > 0) {
     row.value.authList.forEach(id => {
       authTree.value.setChecked(id, true, false);
@@ -94,17 +95,20 @@ const acceptParams = (rowData, refreshTable, isView) => {
 
   tree().then(res => {
     authTreeData.value = res.data;
+    nextTick(() => {
+      checkedAuth();
+    });
   });
 };
 
 // 提交数据（新增/编辑）
 const ruleFormRef = ref();
 const handleSubmit = () => {
+  const checked = authTree.value.getCheckedKeys();
+  const half_checked = authTree.value.getHalfCheckedKeys();
+  row.value.authList = checked.concat(half_checked);
   ruleFormRef.value.validate(async valid => {
     if (!valid) return;
-    const checked = authTree.value.getCheckedKeys();
-    const half_checked = authTree.value.getHalfCheckedKeys();
-    row.value.authList = checked.concat(half_checked);
     const api = row.value && row.value.id ? edit : add;
     try {
       const { message } = await api(row.value);

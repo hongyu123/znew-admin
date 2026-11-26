@@ -44,7 +44,10 @@ public class SysDictionaryController {
 
     @GetMapping("/children")
     public Result<List<SysDictionary>> children(@RequestParam Long id, Integer leafFlag){
-        List<SysDictionary> list = commonService.selectList(SysDictionary.class, Where.<SysDictionary>where().eq(SysDictionary.COLUMN.pid, id).eq(leafFlag!=null, SysDictionary.COLUMN.leafFlag, leafFlag));
+        List<SysDictionary> list = commonService.selectList(SysDictionary.class, Where.<SysDictionary>where()
+                .eq(SysDictionary.COLUMN.pid, id)
+                .eq(leafFlag!=null, SysDictionary.COLUMN.leafFlag, leafFlag)
+                .orderBy(SysDictionary.COLUMN.sort));
         return Result.success( list );
     }
 

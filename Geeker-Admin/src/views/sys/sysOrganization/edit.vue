@@ -89,6 +89,7 @@ const acceptParams = (rowData, getTableList, isView) => {
   }
   drawerProps.value.visible = true;
   tree("Enable").then(res => {
+    res.data.push({ id: "0", name: "--" });
     treeSelectData.value = res.data;
   });
 };

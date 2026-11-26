@@ -95,6 +95,8 @@ public class SysUser {
         createUser,createTime,updateUser,updateTime,remark
     }
 
+    private String orgName;
+
     public SysUser updateFilter(){
         //账号,密码不能修改
         this.setAccount(null);

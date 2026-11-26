@@ -32,6 +32,7 @@
       <el-table-column type="selection" width="55" />
       <el-table-column property="account" label="账号" />
       <el-table-column property="nickname" label="昵称" />
+      <el-table-column property="orgName" label="部门" />
       <el-table-column property="phone" label="手机号码" />
       <el-table-column label="头像">
         <template #default="scope">
